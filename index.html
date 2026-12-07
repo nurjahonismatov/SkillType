@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyFlow - Multilingual Typing Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="logo" data-i18n="appName">KeyFlow</div>
+    <nav class="nav">
+      <button data-section="test" data-i18n="navTest">Test</button>
+      <button data-section="train" data-i18n="navTrain">Train</button>
+      <button data-section="dashboard" data-i18n="navDashboard">Dashboard</button>
+      <button data-section="leaderboard" data-i18n="navLeaderboard">Leaderboard</button>
+      <button data-section="settings" data-i18n="navSettings">Settings</button>
+    </nav>
+    <div class="header-controls">
+      <select id="interface-lang">
+        <option value="en">EN</option>
+        <option value="uz">UZ</option>
+        <option value="ru">RU</option>
+      </select>
+      <button id="theme-toggle">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Test Section -->
+    <section id="test-section" class="section active">
+      <div class="mode-selector">
+        <select id="test-mode">
+          <option value="time" data-i18n="modeTime">Time</option>
+          <option value="words" data-i18n="modeWords">Words</option>
+          <option value="quote" data-i18n="modeQuote">Quote</option>
+          <option value="custom" data-i18n="modeCustom">Custom</option>
+        </select>
+        <select id="time-limit" class="mode-option">
+          <option value="15">15s</option>
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="120">120s</option>
+        </select>
+        <select id="word-count" class="mode-option" style="display:none;">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+        </select>
+        <select id="quote-length" class="mode-option" style="display:none;">
+          <option value="short">Short</option>
+          <option value="medium" selected>Medium</option>
+          <option value="long">Long</option>
+        </select>
+        <select id="typing-lang">
+          <option value="en">English</option>
+          <option value="uz">Uzbek (Latin)</option>
+          <option value="uzcyr">Uzbek (Cyrillic)</option>
+          <option value="ru">Russian</option>
+        </select>
+        <button id="restart-btn" data-i18n="restart">Restart</button>
+      </div>
+      <div class="live-stats">
+        <span id="live-wpm">0 WPM</span>
+        <span id="live-acc">100%</span>
+        <span id="live-time">0s</span>
+      </div>
+      <div id="typing-container">
+        <div id="typing-area" class="typing-area" tabindex="0"></div>
+      </div>
+      <textarea id="custom-text" placeholder="Paste your text here..." style="display:none; width:100%; height:100px; margin-top:1rem;"></textarea>
+      <canvas id="wpm-graph" width="800" height="100" style="width:100%; height:80px; margin-top:1rem;"></canvas>
+      <div id="virtual-keyboard" class="keyboard"></div>
+    </section>
+
+    <!-- Train Section -->
+    <section id="train-section" class="section">
+      <h2 data-i18n="navTrain">Train</h2>
+      <div class="train-modes">
+        <button data-train="practice" data-i18n="trainPractice">Practice Mode</button>
+        <button data-train="weak" data-i18n="trainWeak">Weak Keys</button>
+        <button data-train="daily" data-i18n="trainDaily">Daily Challenge</button>
+        <button data-train="consistency" data-i18n="trainConsistency">Consistency</button>
+        <button data-train="custom" data-i18n="trainCustom">Custom Text</button>
+        <button data-train="punctuation" data-i18n="trainPunctuation">Punctuation</button>
+        <button data-train="numbers" data-i18n="trainNumbers">Numbers</button>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-section" class="section">
+      <h2 data-i18n="dashboard">Dashboard</h2>
+      <div id="dashboard-content"></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard-section" class="section">
+      <h2 data-i18n="leaderboard">Leaderboard (Demo Data)</h2>
+      <p style="opacity:0.7; font-size:0.9rem;">Sample data for demonstration. Not real users.</p>
+      <table class="leaderboard-table">
+        <thead>
+          <tr><th data-i18n="rank">Rank</th><th data-i18n="user">User</th><th data-i18n="score">WPM</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings-section" class="section">
+      <h2 data-i18n="settings">Settings</h2>
+      <div class="settings-form">
+        <label>Interface Language <select id="set-interface-lang"><option value="en">English</option><option value="uz">Uzbek</option><option value="ru">Russian</option></select></label>
+        <label>Typing Language <select id="set-typing-lang"><option value="en">English</option><option value="uz">Uzbek Latin</option><option value="uzcyr">Uzbek Cyrillic</option><option value="ru">Russian</option></select></label>
+        <label>Theme <select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Accent Color <input type="color" id="set-accent" value="#f59e0b"></label>
+        <label>Font Size <input type="range" id="set-fontsize" min="16" max="36" value="24"></label>
+        <label><input type="checkbox" id="set-sound" checked> Sound Effects</label>
+        <label><input type="checkbox" id="set-livewpm" checked> Live WPM</label>
+        <label><input type="checkbox" id="set-liveacc" checked> Live Accuracy</label>
+        <label><input type="checkbox" id="set-smoothcaret" checked> Smooth Caret</label>
+        <label><input type="checkbox" id="set-blind"> Blind Mode</label>
+        <button id="save-settings" data-i18n="save">Save</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Results Modal -->
+  <div id="results-modal" class="modal">
+    <div class="modal-content">
+      <h2 data-i18n="results">Results</h2>
+      <div id="results-stats"></div>
+      <canvas id="results-graph" width="400" height="150"></canvas>
+      <div class="modal-actions">
+        <button id="retry-btn" data-i18n="retry">Retry</button>
+        <button id="new-test-btn" data-i18n="newTest">New Test</button>
+        <button id="close-results" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
